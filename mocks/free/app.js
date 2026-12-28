@@ -85,7 +85,7 @@ function home() {
   const open = S.attempts.find(a => !a.done), owned = ownedIds(), bought = S.keys.length > 0;
   const buy = p => p.url ? `<a class="btn" href="${esc(p.url)}">$${p.price}<span class="vh"> for ${esc(p.name)}</span></a>` : `<span class="soon"><b>$${p.price}</b> opens soon</span>`;
   const shop = CFG.products.length ? `<ul class="shop">${CFG.products.map(p => `<li><div><h3>${esc(p.name)}</h3><p>${esc(p.note || '')}</p></div>${buy(p)}</li>`).join('')}</ul>` : '';
-  const keyForm = `<form id="unlock" class="unlock"><label for="key">License key from your Gumroad receipt</label><div><input id="key" name="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" required><button class="btn">Unlock</button></div><p id="msg" class="msg" role="alert"></p></form>`;
+  const keyForm = `<form id="unlock" class="unlock"><label for="key">License key from your order page</label><div><input id="key" name="key" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your key" required><button class="btn">Unlock</button></div><p id="msg" class="msg" role="alert"></p></form>`;
   const hero = bought || FREE.length ? '' : `<section class="hero"><div class="wrap two"><div><h1>Sit the whole test before the real one.</h1><p class="lead">64 questions on a clock, in the order you choose. Or 45 minutes on the one section you want to raise. Then a full solution for every question, and a list of the topics that cost you points.</p></div>${dots(null)}</div></section>
     ${shop ? `<section class="wrap pad"><h2>Choose what you need</h2>${shop}</section>` : ''}<section class="band"><div class="wrap"><h2>Already bought a test?</h2><p>Paste your key once on each device you use. Your answers and reports are saved on that device only.</p>${keyForm}</div></section>`;
   const card = n => { const as = attemptsOf(n), o = as.find(a => !a.done), d = as.filter(a => a.done), f = d[0], r = f && totals(f), s = secOf(n);
@@ -298,10 +298,11 @@ const act = {
 const refocus = s => { const e = app.querySelector(s); if (e) e.focus(); };
 app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act[b.dataset.act](b.dataset); });
 app.addEventListener('change', e => { const t = e.target; if (t.type === 'radio' && view.name === 'redo' && view.ans) { view.ans[+t.dataset.g] = +t.value; const b = app.querySelector('[data-act=check]'); if (b) b.disabled = !full(view.ans); return; } if (t.type !== 'radio' || !at || at.phase !== 'q') return; const c = cur(), a = c.ans[c.q] = c.ans[c.q] || blank(qs()[c.q]); a[+t.dataset.g] = +t.value; save(); const n = app.querySelector('[data-act=next]'); if (n) n.disabled = !full(a); });
+async function unlock(k) { if (!S.keys.some(x => x.key === k)) { const r = await API.activate(k); S.keys.push({ key: k, tests: r.tests, name: r.name }); save(); } go('home'); }
 app.addEventListener('submit', async e => {
   e.preventDefault(); const k = e.target.elements.key.value.trim(), msg = document.getElementById('msg'), b = e.target.querySelector('button');
   b.disabled = true; msg.textContent = 'Checking your key';
-  try { const known = S.keys.find(x => x.key === k); if (!known) { const r = await API.activate(k); S.keys.push({ key: k, tests: r.tests, name: r.name }); save(); } go('home'); }
+  try { await unlock(k); }
   catch (err) { msg.textContent = err.message; b.disabled = false; }
 });
 document.addEventListener('keydown', e => { // A to E choose, Enter goes on
@@ -325,6 +326,8 @@ addEventListener('hashchange', () => { if (!(view.name === 'run' && at && ticker
 (async () => {
   try { CFG = await API.config(); } catch (e) { /* prices stay hidden; owned tests still work */ }
   if (API.preview) S.keys = [{ key: 'preview', tests: API.preview, name: 'Preview' }];
+  const k = (location.hash.match(/^#key=([A-Za-z0-9-]+)$/) || [])[1]; // the order page links here with the key
+  if (k && API.activate) { clearHash(); render(); try { await unlock(k); } catch (e) { const f = document.getElementById('key'), m = document.getElementById('msg'); if (f) { f.value = k; m.textContent = e.message; } } save(); return; }
   save(); if (!fromHash()) render();
 })();
 })();

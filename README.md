@@ -3,12 +3,12 @@
 Static site for @805scorelab. Independent, not affiliated with GMAC. No server code, no trackers, no external requests.
 
 - `site.config.json`: the launch switches. The only file to edit for these:
-  - `products`: price and Gumroad link for `puzzles` (Guess First), `guide` (The Whole Test), `tricks` (The Short Way),
+  - `products`: price and payment link (`/buy/<product>` on the shop server) for `puzzles` (Guess First), `guide` (The Whole Test), `tricks` (The Short Way),
     `bundle` (the first two), `all` (all three), and the online tests: `mockOne` (one full test), `mockSection`
     (three tests of one section), `mocks` (all 20 full tests) and `mocksAll` (everything). A price of 0 hides an online test offer.
     `paperback` is the Amazon page of The Short Way in print. `mockApp` is the address of the online test app; while it is empty the paid tests show "Opens soon". `mockSections` is the number of
     section tests for each section. The free full test in `mocks/free/` is written by `node tools/free-mock.mjs` from the free questions. A product shows "Opens soon" until its
-    `checkoutUrl` is set, then every Buy button for it appears. Prices here must match Gumroad.
+    `checkoutUrl` is set, then every Buy button for it appears. Prices here must match `config.json` of the shop server.
   - `kitFormId`: the number of a Kit form. Turns on the email sign-up and updates the privacy page. The form promises
     "5 puzzles", so put the link to `assets/files/guess-first-sample.pdf` in the Kit confirmation email.
   - `course`: name, link and one sentence for a course we earn a commission on. Shown on the diagnostic and topic pages,
@@ -28,7 +28,7 @@ Build and check before every push; both must succeed:
 `check.mjs` recomputes the numbers behind every puzzle (rolling the gears step by step, balancing the stacks, throwing
 2 million matches) and checks every page and link. Pages in the root and in `puzzles/`, `practice/` and so on are generated.
 
-GitHub Pages does not allow a site that mainly sells things, so checkout stays on Gumroad and free content leads.
+GitHub Pages does not allow a site that mainly sells things, so checkout is on the shop server and free content leads.
 Add a puzzle: an entry in `src/puzzles.mjs`, a drawing with the same id in `assets/js/puzzles.js`, and `assets/img/og-<id>.jpg`.
 
 ## Universities page
