@@ -1,0 +1,21 @@
+<main id="main">
+<section class="phero" aria-labelledby="p-title">
+<div class="wrap">
+<h1 class="h1" id="p-title">{{n}} questions. Every section.</h1>
+<p class="lead">{{quant}} for Quant, {{di}} for Data Insights and {{verbal}} for Verbal, all original and all free. Each one tells you why the answer is right and what makes the wrong ones tempting. Your progress stays in this browser.</p>
+<div class="pstats"><div><strong id="p-done">0</strong><span>answered</span></div><div><strong id="p-right">0</strong><span>correct</span></div><div><strong id="p-acc">0%</strong><span>accuracy</span></div><button class="btn ghost" type="button" id="p-reset">Reset progress</button></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:44px" aria-label="Questions">
+<div class="wrap">
+<div class="filters"><div class="chips" id="p-sec" role="group" aria-label="Filter by section"></div><div class="chips" id="p-topics" role="group" aria-label="Filter by topic" hidden></div>
+<div class="row2"><div class="chips" id="p-level" role="group" aria-label="Filter by level"></div><div class="chips" id="p-state" role="group" aria-label="Filter by progress"></div></div></div>
+<div class="plist" id="p-list"></div>
+<div class="pmore"><button class="btn" type="button" id="p-more" hidden>Show more</button><span id="p-count" aria-live="polite"></span></div>
+<p class="tlinks" style="margin-top:48px">Learn the method first: {{topics}}</p>
+<p class="fine" style="color:var(--muted)">Levels are our own estimate. People, places and studies in the questions are made up.</p>
+</div>
+</section>
+
+</main>

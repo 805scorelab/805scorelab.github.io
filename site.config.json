@@ -1,0 +1,23 @@
+{
+  "_": "The only file to edit for launch steps. After a change run: node tools/build.mjs && node tools/check.mjs",
+  "base": "https://805scorelab.github.io/",
+  "instagram": "https://www.instagram.com/805scorelab/",
+  "products": {
+    "puzzles": { "price": 9, "checkoutUrl": "" },
+    "guide": { "price": 39, "checkoutUrl": "" },
+    "tricks": { "price": 19, "checkoutUrl": "" },
+    "bundle": { "price": 44, "checkoutUrl": "" },
+    "all": { "price": 54, "checkoutUrl": "" },
+    "mockOne": { "price": 9, "checkoutUrl": "" },
+    "mockSection": { "price": 9, "checkoutUrl": "" },
+    "mocks": { "price": 59, "checkoutUrl": "" },
+    "mocksAll": { "price": 69, "checkoutUrl": "" }
+  },
+  "seller": { "name": "", "address": "", "email": "", "vat": "" },
+  "paperback": "",
+  "mockApp": "",
+  "mockSections": 6,
+  "kitFormId": "",
+  "course": { "name": "", "url": "", "text": "" },
+  "goatcounter": ""
+}

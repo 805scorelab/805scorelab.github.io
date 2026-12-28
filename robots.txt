@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://805scorelab.github.io/sitemap.xml

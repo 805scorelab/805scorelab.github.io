@@ -1,0 +1,42 @@
+<main id="main">
+<section class="phero dg" aria-labelledby="d-title">
+<div class="wrap">
+<div id="d-intro">
+<h1 class="h1" id="d-title">Ten questions. Real GMAT pace.</h1>
+<p class="lead">Ten original questions across the five big Quant topics, with a 21 minute 20 second clock: the same 2 minutes 8 seconds per question as the real section. Then you get your weakest topics and a week-by-week plan up to your exam.</p>
+<ul class="drules">
+<li><strong>10</strong><span>questions, one at a time</span></li>
+<li><strong>21:20</strong><span>on the clock, about 2:08 each</span></li>
+<li><strong>0</strong><span>calculators: Quant has none</span></li>
+<li><strong>5</strong><span>topics scored separately</span></li>
+</ul>
+<div class="actions" style="margin-top:34px"><button class="btn" type="button" id="d-start">Start the diagnostic<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="fine" id="d-last" style="color:var(--muted)"></span></div>
+</div>
+
+<div id="d-run" hidden>
+<div class="dbar"><div class="dots" id="d-dots" aria-hidden="true"></div><div class="clock" id="d-clock" role="timer" aria-live="off">21:20</div></div>
+<article class="qcard dq" id="d-q" aria-live="polite"></article>
+<div class="actions" style="margin-top:22px;justify-content:space-between"><span class="fine" style="color:var(--muted)" id="d-count">Question 1 of 10</span><button class="btn" type="button" id="d-next" disabled>Next question<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+
+<div id="d-res" hidden>
+<p class="kicker">Your result</p>
+<div class="dres">
+<div class="score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="d-ring"/></svg><div><strong id="d-score">0/10</strong><span id="d-time"></span></div></div>
+<div>
+<h2 class="h2" id="d-head">Here is where your points are.</h2>
+<p class="lead" id="d-sum" style="margin-top:16px"></p>
+<div class="bars dbars" id="d-bars"></div>
+</div>
+</div>
+<div class="drec" id="d-rec"></div>
+<div class="actions" style="margin-top:30px"><a class="btn" href="../guide/index.html">{{guideCta}}<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="../practice/index.html">More practice</a><button class="btn ghost" type="button" id="d-again">Retake</button></div>
+<section class="plan" aria-labelledby="pl-t"><div class="planhead"><h2 class="h3" id="pl-t">Your study plan</h2><div class="pz-pick" id="d-weeks" role="group" aria-label="Weeks until your exam"></div></div>
+<p class="lead" id="d-note"></p><ol id="d-plan"></ol><p class="actions"><button class="btn ghost" type="button" id="d-print">Print or save as PDF</button></p></section>
+{{course}}<h3 class="h3" style="margin:64px 0 18px">Review every question</h3>
+<div class="drev" id="d-rev"></div>
+</div>
+</div>
+</section>
+
+</main>
