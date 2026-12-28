@@ -3,21 +3,57 @@
   "base": "https://805scorelab.github.io/",
   "instagram": "https://www.instagram.com/805scorelab/",
   "products": {
-    "puzzles": { "price": 9, "checkoutUrl": "" },
-    "guide": { "price": 39, "checkoutUrl": "" },
-    "tricks": { "price": 19, "checkoutUrl": "" },
-    "bundle": { "price": 44, "checkoutUrl": "" },
-    "all": { "price": 54, "checkoutUrl": "" },
-    "mockOne": { "price": 9, "checkoutUrl": "" },
-    "mockSection": { "price": 9, "checkoutUrl": "" },
-    "mocks": { "price": 59, "checkoutUrl": "" },
-    "mocksAll": { "price": 69, "checkoutUrl": "" }
+    "puzzles": {
+      "price": 9,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/guess-first"
+    },
+    "guide": {
+      "price": 39,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/whole-test"
+    },
+    "tricks": {
+      "price": 19,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/short-way"
+    },
+    "bundle": {
+      "price": 44,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/two-books"
+    },
+    "all": {
+      "price": 54,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/three-books"
+    },
+    "mockOne": {
+      "price": 9,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/one"
+    },
+    "mockSection": {
+      "price": 9,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/section"
+    },
+    "mocks": {
+      "price": 59,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/full"
+    },
+    "mocksAll": {
+      "price": 69,
+      "checkoutUrl": "https://shop.805-score-lab.workers.dev/buy/everything"
+    }
   },
-  "seller": { "name": "Pietro Cappellaro", "address": "Contrà Pedemuro San Biagio 25, 36100 Vicenza (VI), Italy", "email": "805scorelab@gmail.com", "vat": "" },
+  "seller": {
+    "name": "Pietro Cappellaro",
+    "address": "Contrà Pedemuro San Biagio 25, 36100 Vicenza (VI), Italy",
+    "email": "805scorelab@gmail.com",
+    "vat": ""
+  },
   "paperback": "",
-  "mockApp": "",
+  "mockApp": "https://shop.805-score-lab.workers.dev/",
   "mockSections": 6,
   "kitFormId": "",
-  "course": { "name": "", "url": "", "text": "" },
+  "course": {
+    "name": "",
+    "url": "",
+    "text": ""
+  },
   "goatcounter": ""
 }
