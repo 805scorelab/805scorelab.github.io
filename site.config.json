@@ -13,7 +13,7 @@
     "mocks": { "price": 59, "checkoutUrl": "" },
     "mocksAll": { "price": 69, "checkoutUrl": "" }
   },
-  "seller": { "name": "", "address": "", "email": "", "vat": "" },
+  "seller": { "name": "Pietro Cappellaro", "address": "Contrà Pedemuro San Biagio 25, 36100 Vicenza (VI), Italy", "email": "805scorelab@gmail.com", "vat": "" },
   "paperback": "",
   "mockApp": "",
   "mockSections": 6,

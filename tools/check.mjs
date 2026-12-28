@@ -43,7 +43,7 @@ for (const f of files) {
   ok((h.match(/<h1/g) || []).length === 1, n + ': h1 count'); ok(/<meta name="description" content="[^"]{20,200}"/.test(h) || n.includes('privacy'), n + ': description');
   const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); ok(new Set(ids).size === ids.length, n + ': duplicate id');
   if (n === '404.html') continue;
-  for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(https?:|data:)/.test(u)) continue; const [p, a] = u.split('#'); if (p) ok(fs.existsSync(path.join(path.dirname(f), p)), n + ': dead link ' + u); else ok(ids.includes(a), n + ': dead anchor ' + u); }
+  for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) { if (/^(https?:|data:|mailto:)/.test(u)) continue; const [p, a] = u.split('#'); if (p) ok(fs.existsSync(path.join(path.dirname(f), p)), n + ': dead link ' + u); else ok(ids.includes(a), n + ': dead anchor ' + u); }
   for (const [, u] of h.matchAll(/og:image" content="[^"]*\/(assets\/img\/[^"]+)"/g)) ok(fs.existsSync(path.join(ROOT, u)), n + ': no image ' + u);
 }
 // selling: the law asks for the seller's name and contact on the site
